@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "Coherent information of platypus channels: exact additivity and the one-qutrit-environment bound"
+  description: "Exact heterogeneous finite-product additivity of the original qubit-environment platypus channels, and a strict uniform one-shot excess below 0.002 bits for one M4 with any finite family of biased qubit platypus channels."
+  authors: ["John Tripodo"]
+  responsible_maintainers: ["John Tripodo"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "cs.IT"]
+  msc2020: ["81P45", "94A17", "03B35"]
+sources:
+  - title: "Additivity of coherent information for heterogeneous platypus channels"
+    authors: ["John Tripodo"]
+    id: "https://hexagonmath.org/2612.04149v1"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Part I, the earlier exact heterogeneous finite-product maximum. This package extends the one-shot scope to one M4 near-additivity."
+  - title: "The Platypus of the Quantum Channel Zoo"
+    id: "arXiv:2202.08380"
+    relationship: "background"
+  - title: "Refining Ky Fan's majorization relation with linear programming"
+    authors: ["Mohammad A. Alhejji"]
+    id: "arXiv:2410.18254"
+    relationship: "background"
+    note: "The distinct-reset two-factor conclusion follows by the theorem and adaptation of Proposition 4.4."
+related_formalizations:
+  - id: "https://github.com/jjtripodo-lgtm/heterogeneous-platypus-capacity/tree/5043147beea571e7839947584fd59ca8641de175"
+    relationship: "builds-on"
+    note: "Original finite-product theorem and specialized operational capacity in the prior public artifact."
+status:
+  scope: "Part I: exact one-shot coherent-information maximum for arbitrary finite products of original channels with independent biases in [0,1]. Part II: one unrestricted M4 and any finite family of biased qubit platypus channels, one-shot, all complex joint density inputs, including bias endpoints and the empty family. Not M4 quantum capacity or weak additivity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI-assisted mathematical development and Lean formalization"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib, independent agent checks and kernel replay."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "managed cloud workspace"
+  spend_usd: "not tracked"
+  notes: "Primarily AI-developed proofs and text, with human research direction and responsibility. No human proof verification claimed."
+fidelity:
+  divergences: "The mixedValue is the supremum over arbitrary complex PSD trace-one matrices, agreeing with the manuscript maximum by finite-dimensional compactness and entropy continuity. The mixed theorem is not a proof of M4 weak additivity, operational capacity, or exact additivity. Ancillary Part II results outside the three targets are not claimed to be covered."
+review:
+  status: "Independent AI statement-alignment audit and Lean replay; no human review claimed"
+  reviewers: []
+  notes: "Automated and independent agent checks are not human refereeing."
+alignment:
+  namespace: "PlatypusV2"
+  statements:
+    - source: "Part I: exact heterogeneous additivity theorem"
+      lean: "AllParameterPlatypus.max_coherent_information_nats"
+      module: "Solution"
+      status: "proved"
+    - source: "Part II: literal one-M4 near-additivity, exact integral and attaining product"
+      lean: "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_nearadd_manuscript_withProduct"
+      module: "Solution"
+      status: "proved"
+    - source: "Part II: mixed excess strictly below 0.002 bits"
+      lean: "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "Lean, Mathlib, the original Platypus channel authors, Alhejji for the two-factor theorem, and the prior heterogeneous formalization."

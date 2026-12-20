@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AllParameterPlatypus.max_coherent_information_nats",
+    "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_nearadd_manuscript_withProduct",
+    "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits"
+  ],
+  "definition_names": [
+    "AllParameterPlatypus.tensorIsometry",
+    "AllParameterPlatypus.coherentNats",
+    "AllParameterPlatypus.C",
+    "PlatypusV2.M4NativeMixedPinch.siteProb",
+    "PlatypusV2.M4NativeMixedPinch.reset",
+    "PlatypusV2.PlanePhysicalFlags.tensorV",
+    "PlatypusV2.PlanePhysicalPinch.coherent",
+    "PlatypusV2.M4NativeMixedPinch.mixedValue",
+    "PlatypusV2.M4LiteralIntegralHeadline.baseline",
+    "PlatypusV2.M4LiteralIntegralHeadline.E"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
