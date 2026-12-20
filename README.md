@@ -71,7 +71,11 @@ The independent Challenge module has only the three explicit statement holes; th
 ```text
 Solution.lean:98:0: 'AllParameterPlatypus.max_coherent_information_nats' depends on axioms: [propext, Classical.choice, Quot.sound]
 Solution.lean:99:0: 'PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_nearadd_manuscript_withProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 Solution.lean:100:0: 'PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 ```
 
 ## Attribution
