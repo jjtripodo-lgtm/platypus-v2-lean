@@ -49,7 +49,7 @@ The first mixed declaration retains the original written certificate's numerical
 | Physical isometry identity | mixed_tensor_isometry | PlatypusV2/M4NativeMixedIsometry.lean:44–45 |
 | Entropy and coherent information in nats | entropy, coherent | PlatypusV2/TriangleMatrixEntropy.lean:59–60; PlatypusV2/PlanePhysicalPinch.lean:63–65 |
 | Q¹ over unrestricted complex joint density matrices | MixedDensity, mixedValue | PlatypusV2/M4NearAddRange.lean:12–18 |
-| C(p), plastic root, literal defect, product baseline | scalarCapacityValue, R0, E, baseline | PlatBiasedEndpoint.lean:16–40; PlatypusV2/M4LiteralIntegralProductCore.lean:20–29 |
+| C(p), plastic root, literal defect, product baseline | scalarCapacityValue, R0, E, baseline | PlatBiasedEndpoint.lean:19–43; PlatypusV2/M4LiteralIntegralProductCore.lean:23–34 |
 | Explicit attaining product and both mixed endpoints | platypus_v2_nearadd_manuscript_withProduct, platypus_v2_mixed_excess_lt_point002_bits | PlatypusV2/M4LiteralFinalLink.lean:108–136 |
 
 The singled-out site has active space Fin 3 and uniform reset probability 1/3. Other sites have active space Bool with probabilities p and 1−p. The tensor input has no separability or rank condition. In Lean mixedValue uses a supremum; finite-dimensional compactness and entropy continuity identify it with the manuscript maximum.
@@ -64,7 +64,7 @@ lake --wfail --fail-fast --no-ansi build PlatypusV2.M4MixedRelease
 lake --wfail --fail-fast --no-ansi build Solution
 ```
 
-The independent Challenge module has only the three explicit statement holes; the Solution uses actual proofs without such holes. The proof target prints the axiom audit. The checked allowed set is `propext`, `Classical.choice`, `Quot.sound`. No additional mathematical axiom is assumed. No human peer review or novelty determination is claimed.
+The independent Challenge module has only the three explicit headline statement holes. The Comparator also checks two supporting existence lemmas, `PlatypusV2.M4ScalarMaximum.exists_plastic_root` and `PlatypusV2.M4QutritProfile.qutritCoord_exists`, so that proof witnesses used in the definitions are compared by statement and replayed. The channel definitions, headline statements, finite-family domain and bounds are unchanged. Explicit numeral-proof witnesses and the leading-site recursor make the interface independent of module-local elaborator caches; the Solution uses actual proofs without such holes. The proof target prints the axiom audit. The checked allowed set is `propext`, `Classical.choice`, `Quot.sound`. No additional mathematical axiom is assumed. No human peer review or novelty determination is claimed.
 
 ## Recorded Solution axiom audit
 

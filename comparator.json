@@ -4,7 +4,9 @@
   "theorem_names": [
     "AllParameterPlatypus.max_coherent_information_nats",
     "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_nearadd_manuscript_withProduct",
-    "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits"
+    "PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits",
+    "PlatypusV2.M4ScalarMaximum.exists_plastic_root",
+    "PlatypusV2.M4QutritProfile.qutritCoord_exists"
   ],
   "definition_names": [
     "AllParameterPlatypus.tensorIsometry",
@@ -18,5 +20,9 @@
     "PlatypusV2.M4LiteralIntegralHeadline.baseline",
     "PlatypusV2.M4LiteralIntegralHeadline.E"
   ],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

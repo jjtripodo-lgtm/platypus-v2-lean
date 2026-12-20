@@ -98,3 +98,5 @@ end AllParameterPlatypus
 #print axioms AllParameterPlatypus.max_coherent_information_nats
 #print axioms PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_nearadd_manuscript_withProduct
 #print axioms PlatypusV2.M4LiteralIntegralHeadline.platypus_v2_mixed_excess_lt_point002_bits
+#print axioms PlatypusV2.M4ScalarMaximum.exists_plastic_root
+#print axioms PlatypusV2.M4QutritProfile.qutritCoord_exists

@@ -1,7 +1,10 @@
 module
+public import PlatypusV2.StableNumerals
 public import PlatBiasedCandidate
 
 @[expose] public section
+
+local notation "r2ₛ" => (@OfNat.ofNat ℝ 2 (@instOfNatAtLeastTwo ℝ 2 Real.instNatCast PlatypusV2.StableNumerals.two))
 namespace HeterogeneousPlatypus
 
 private theorem legacy_binEntropy_unfold (p : ℝ) : Real.binEntropy p =
@@ -17,7 +20,7 @@ noncomputable def biasedObjective (p x : ℝ) : ℝ :=
   x+Real.exp (Real.binEntropy p)*beadPower p 1 x
 
 noncomputable def scalarCapacityValue (p : ℝ) : ℝ :=
-  sSup ((biasedObjective p) '' Icc (1/2) 1)
+  sSup ((biasedObjective p) '' Icc (1/r2ₛ) 1)
 
 theorem scalarCapacityValue_attained_interior {p : ℝ} (hp : 1/2 ≤ p) (hp1 : p < 1) :
     ∃ x ∈ Ioo p 1, scalarCapacityValue p = biasedObjective p x ∧

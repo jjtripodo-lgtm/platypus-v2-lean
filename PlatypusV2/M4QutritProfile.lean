@@ -1,4 +1,5 @@
 module
+public import PlatypusV2.StableNumerals
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
@@ -6,10 +7,13 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
+
+local notation "r2ₛ" => (@OfNat.ofNat ℝ 2 (@instOfNatAtLeastTwo ℝ 2 Real.instNatCast PlatypusV2.StableNumerals.two))
+local notation "r3ₛ" => (@OfNat.ofNat ℝ 3 (@instOfNatAtLeastTwo ℝ 3 Real.instNatCast PlatypusV2.StableNumerals.three))
 namespace PlatypusV2.M4QutritProfile
 open Set
-noncomputable def cubeBead (x : ℝ) : ℝ := x * ((1-x)/2)^2
-noncomputable def ternaryEntropy (x : ℝ) : ℝ := Real.binEntropy x + (1-x)*Real.log 2
+noncomputable def cubeBead (x : ℝ) : ℝ := x * ((1-x)/r2ₛ)^2
+noncomputable def ternaryEntropy (x : ℝ) : ℝ := Real.binEntropy x + (1-x)*Real.log r2ₛ
 
 theorem cubeBead_strictAnti : StrictAntiOn cubeBead (Icc (1/3) 1) := by
   apply strictAntiOn_of_deriv_neg (convex_Icc _ _)
@@ -64,7 +68,13 @@ noncomputable def clampCube (u : ℝ) : ℝ := max 0 (min (1/27) (u^3))
 theorem clampCube_range (u : ℝ) : clampCube u ∈ Icc 0 (1/27) :=
   ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩
 
-noncomputable def qutritCoord (u : ℝ) : ℝ := (cubeBead_preimage (clampCube_range u)).choose
+theorem qutritCoord_exists (u : ℝ) :
+    ∃ x ∈ Icc (1/r3ₛ) 1, cubeBead x = clampCube u :=
+  cubeBead_preimage (clampCube_range u)
+
+noncomputable def qutritCoord (u : ℝ) : ℝ :=
+  @Exists.choose ℝ (fun x => x ∈ Icc (1/r3ₛ) 1 ∧ cubeBead x = clampCube u)
+    (qutritCoord_exists u)
 theorem qutritCoord_range (u : ℝ) : qutritCoord u ∈ Icc (1/3) 1 :=
   (cubeBead_preimage (clampCube_range u)).choose_spec.1
 theorem qutritCoord_eq (u : ℝ) : cubeBead (qutritCoord u) = clampCube u :=

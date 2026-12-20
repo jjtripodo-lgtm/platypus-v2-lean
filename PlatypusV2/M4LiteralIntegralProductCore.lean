@@ -1,10 +1,13 @@
 module
+public import PlatypusV2.StableNumerals
 
 public import PlatypusV2.M4LiteralIntegralManuscriptCrosswalk
 public import PlatypusV2.M4ScalarMaximum
 public import PlatypusV2.M4NativeMixedAttainment
 
 @[expose] public section
+
+local notation "r2ₛ" => (@OfNat.ofNat ℝ 2 (@instOfNatAtLeastTwo ℝ 2 Real.instNatCast PlatypusV2.StableNumerals.two))
 
 /-! Proof development for the named mathematical module.
 
@@ -17,7 +20,9 @@ open PlaneProductAttainment PlaneEntropyChain HeterogeneousPlatypus
 open M4LiteralIntegralManuscriptCrosswalk M4NativeMixedPinch
 open scoped Interval ComplexOrder
 
-noncomputable def R0 : ℝ := Classical.choose M4ScalarMaximum.exists_plastic_root
+noncomputable def R0 : ℝ :=
+  @Classical.choose ℝ (fun s => 1 < s ∧ s < r2ₛ ∧ s^3 = s^2 + 1)
+    M4ScalarMaximum.exists_plastic_root
 
 theorem R0_spec : 1 < R0 ∧ R0^3 = R0^2+1 := by
   have h := Classical.choose_spec M4ScalarMaximum.exists_plastic_root

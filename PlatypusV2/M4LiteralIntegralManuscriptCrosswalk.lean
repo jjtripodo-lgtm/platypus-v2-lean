@@ -1,4 +1,5 @@
 module
+public import PlatypusV2.StableNumerals
 public import PlatypusV2.M4LiteralIntegralVerticalEndpoint
 public import PlatypusV2.M4ClockCoordinates
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -9,6 +10,8 @@ public import Mathlib.Tactic.FieldSimp
 
  -/
 @[expose] public section
+
+local notation "r3ₛ" => (@OfNat.ofNat ℝ 3 (@instOfNatAtLeastTwo ℝ 3 Real.instNatCast PlatypusV2.StableNumerals.three))
 namespace PlatypusV2.M4LiteralIntegralManuscriptCrosswalk
 
 private theorem legacy_binEntropy_unfold (p : ℝ) : Real.binEntropy p =
@@ -100,7 +103,7 @@ theorem texPayoff_zero_coordinate {a t : ℝ} (ha : 0 < a) (ht : t < 1) :
   ring
 
 noncomputable def texEnvelope (a t : ℝ) : ℝ :=
-  sSup (texPayoff a t '' Icc (0:ℝ) (1/3))
+  sSup (texPayoff a t '' Icc (0:ℝ) (1/r3ₛ))
 
 theorem image_tex_eq_insert {a t : ℝ} (ha : 0 < a) (ht : t < 1) :
     texPayoff a t '' Icc (0:ℝ) (1/3) =

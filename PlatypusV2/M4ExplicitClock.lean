@@ -1,16 +1,21 @@
 module
+public import PlatypusV2.StableNumerals
 public import PlatypusV2.M4ActualGridFtIdentity
 
 @[expose] public section
+
+local notation "r2ₛ" => (@OfNat.ofNat ℝ 2 (@instOfNatAtLeastTwo ℝ 2 Real.instNatCast PlatypusV2.StableNumerals.two))
+local notation "r3ₛ" => (@OfNat.ofNat ℝ 3 (@instOfNatAtLeastTwo ℝ 3 Real.instNatCast PlatypusV2.StableNumerals.three))
+local notation "r9ₛ" => (@OfNat.ofNat ℝ 9 (@instOfNatAtLeastTwo ℝ 9 Real.instNatCast PlatypusV2.StableNumerals.nine))
 namespace PlatypusV2.M4ExplicitClock
 open M4Cutoff
 noncomputable def y (a t : ℝ) := a/(1-t)
-noncomputable def q (a t : ℝ) := Real.exp (3*y a t)
+noncomputable def q (a t : ℝ) := Real.exp (r3ₛ*y a t)
 noncomputable def l (a t : ℝ) := Real.exp (-(1-t)*L (y a t))
-noncomputable def b (a t : ℝ) := 2*(q a t-1)/(q a t+2)
+noncomputable def b (a t : ℝ) := r2ₛ*(q a t-1)/(q a t+r2ₛ)
 noncomputable def phi (a t : ℝ) := l a t*b a t/b a 0
 noncomputable def w (a t : ℝ) := phi a t-l a t
-noncomputable def correction (a t : ℝ) := 9*q a t*y a t/((1-t)*(q a t+2)*(q a t-1))
+noncomputable def correction (a t : ℝ) := r9ₛ*q a t*y a t/((1-t)*(q a t+r2ₛ)*(q a t-1))
 noncomputable def c (a t : ℝ) := correction a t-H (y a t)
 
 theorem yDer (a t : ℝ) (ht : t < 1) :

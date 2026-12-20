@@ -25,6 +25,18 @@ open scoped Matrix ComplexOrder Interval
 /-! Independent statement surface for the actual one-shot channels.
 The three deliberate theorem holes are the only unproved declarations in this module.
 All definitions and the elementary existence/positivity proofs are explicit. -/
+namespace PlatypusV2.StableNumerals
+theorem two : Nat.AtLeastTwo 2 := ⟨by decide⟩
+theorem three : Nat.AtLeastTwo 3 := ⟨by decide⟩
+theorem six : Nat.AtLeastTwo 6 := ⟨by decide⟩
+theorem nine : Nat.AtLeastTwo 9 := ⟨by decide⟩
+end PlatypusV2.StableNumerals
+
+local notation "r2ₛ" => (@OfNat.ofNat ℝ 2 (@instOfNatAtLeastTwo ℝ 2 Real.instNatCast PlatypusV2.StableNumerals.two))
+local notation "r3ₛ" => (@OfNat.ofNat ℝ 3 (@instOfNatAtLeastTwo ℝ 3 Real.instNatCast PlatypusV2.StableNumerals.three))
+local notation "r6ₛ" => (@OfNat.ofNat ℝ 6 (@instOfNatAtLeastTwo ℝ 6 Real.instNatCast PlatypusV2.StableNumerals.six))
+local notation "r9ₛ" => (@OfNat.ofNat ℝ 9 (@instOfNatAtLeastTwo ℝ 9 Real.instNatCast PlatypusV2.StableNumerals.nine))
+
 namespace AllParameterPlatypus
 open Matrix Finset
 open scoped ComplexOrder
@@ -83,7 +95,7 @@ noncomputable def biasedObjective (p x : ℝ) : ℝ :=
   x+Real.exp (Real.binEntropy p)*beadPower p 1 x
 
 noncomputable def scalarCapacityValue (p : ℝ) : ℝ :=
-  sSup ((biasedObjective p) '' Icc (1/2) 1)
+  sSup ((biasedObjective p) '' Icc (1/r2ₛ) 1)
 end HeterogeneousPlatypus
 
 namespace PlatypusV2.PlanePhysicalFlags
@@ -247,9 +259,10 @@ noncomputable def reset (p : ι → ℝ) : ∀ i : Option ι, Env (Site i) Empty
   | _, .inr z => Empty.elim z
 
 abbrev InMixed (ι : Type*) := Inputs (Site (ι := ι))
-def leading : ∀ i : Option ι, Site i
-  | none => 0
-  | some _ => false
+theorem leading_three_ne_zero : NeZero (3 : ℕ) := ⟨Nat.succ_ne_zero 2⟩
+
+def leading (i : Option ι) : Site i :=
+  Option.rec (motive := fun i => Site i) (@OfNat.ofNat (Fin 3) 0 (@Fin.instOfNat 3 leading_three_ne_zero 0)) (fun _ => false) i
 abbrev MixedDensity (ι : Type*) [Fintype ι] [DecidableEq ι] :=
   {ρ : Matrix (InMixed ι) (InMixed ι) ℂ // ρ.PosSemidef ∧ ρ.trace=1}
 
@@ -274,26 +287,26 @@ theorem exists_plastic_root : ∃ s : ℝ, 1 < s ∧ s < 2 ∧ s ^ 3 = s ^ 2 + 1
 end PlatypusV2.M4ScalarMaximum
 
 namespace PlatypusV2.M4Cutoff
-noncomputable def L (x : ℝ) : ℝ := x - Real.log (Real.exp (3*x)+2)
-noncomputable def H (x : ℝ) : ℝ := Real.log (Real.exp (3*x)+2) - 3*x + 6*x/(Real.exp (3*x)+2)
+noncomputable def L (x : ℝ) : ℝ := x - Real.log (Real.exp (r3ₛ*x)+r2ₛ)
+noncomputable def H (x : ℝ) : ℝ := Real.log (Real.exp (r3ₛ*x)+r2ₛ) - r3ₛ*x + r6ₛ*x/(Real.exp (r3ₛ*x)+r2ₛ)
 end PlatypusV2.M4Cutoff
 
 namespace PlatypusV2.M4ExplicitClock
 open M4Cutoff
 noncomputable def y (a t : ℝ) := a/(1-t)
-noncomputable def q (a t : ℝ) := Real.exp (3*y a t)
+noncomputable def q (a t : ℝ) := Real.exp (r3ₛ*y a t)
 noncomputable def l (a t : ℝ) := Real.exp (-(1-t)*L (y a t))
-noncomputable def b (a t : ℝ) := 2*(q a t-1)/(q a t+2)
+noncomputable def b (a t : ℝ) := r2ₛ*(q a t-1)/(q a t+r2ₛ)
 noncomputable def phi (a t : ℝ) := l a t*b a t/b a 0
 noncomputable def w (a t : ℝ) := phi a t-l a t
-noncomputable def correction (a t : ℝ) := 9*q a t*y a t/((1-t)*(q a t+2)*(q a t-1))
+noncomputable def correction (a t : ℝ) := r9ₛ*q a t*y a t/((1-t)*(q a t+r2ₛ)*(q a t-1))
 noncomputable def c (a t : ℝ) := correction a t-H (y a t)
 end PlatypusV2.M4ExplicitClock
 
 namespace PlatypusV2.M4QutritProfile
 open Set
-noncomputable def cubeBead (x : ℝ) : ℝ := x * ((1-x)/2)^2
-noncomputable def ternaryEntropy (x : ℝ) : ℝ := Real.binEntropy x + (1-x)*Real.log 2
+noncomputable def cubeBead (x : ℝ) : ℝ := x * ((1-x)/r2ₛ)^2
+noncomputable def ternaryEntropy (x : ℝ) : ℝ := Real.binEntropy x + (1-x)*Real.log r2ₛ
 theorem cubeBead_preimage {a : ℝ} (ha : a ∈ Icc (0:ℝ) (1/27)) :
     ∃ x ∈ Icc (1/3:ℝ) 1, cubeBead x = a := by
   have hc : Continuous cubeBead := by unfold cubeBead; fun_prop
@@ -310,7 +323,13 @@ noncomputable def clampCube (u : ℝ) : ℝ := max 0 (min (1/27) (u^3))
 theorem clampCube_range (u : ℝ) : clampCube u ∈ Icc 0 (1/27) :=
   ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩
 
-noncomputable def qutritCoord (u : ℝ) : ℝ := (cubeBead_preimage (clampCube_range u)).choose
+theorem qutritCoord_exists (u : ℝ) :
+    ∃ x ∈ Icc (1/r3ₛ) 1, cubeBead x = clampCube u :=
+  cubeBead_preimage (clampCube_range u)
+
+noncomputable def qutritCoord (u : ℝ) : ℝ :=
+  @Exists.choose ℝ (fun x => x ∈ Icc (1/r3ₛ) 1 ∧ cubeBead x = clampCube u)
+    (qutritCoord_exists u)
 noncomputable def fQ (u : ℝ) : ℝ := ternaryEntropy (qutritCoord u)
 end PlatypusV2.M4QutritProfile
 
@@ -319,12 +338,14 @@ open Set M4ExplicitClock M4QutritProfile
 noncomputable def texPayoff (a t u : ℝ) : ℝ :=
   (deriv (w a) t-c a t*w a t)*u^(1-t)-fQ u-c a t
 noncomputable def texEnvelope (a t : ℝ) : ℝ :=
-  sSup (texPayoff a t '' Icc (0:ℝ) (1/3))
+  sSup (texPayoff a t '' Icc (0:ℝ) (1/r3ₛ))
 end PlatypusV2.M4LiteralIntegralManuscriptCrosswalk
 
 namespace PlatypusV2.M4LiteralIntegralHeadline
 open Set Finset Matrix PlanePhysicalFlags PlanePhysicalPinch PlaneProductAttainment M4LiteralIntegralManuscriptCrosswalk M4NativeMixedPinch
-noncomputable def R0 : ℝ := Classical.choose M4ScalarMaximum.exists_plastic_root
+noncomputable def R0 : ℝ :=
+  @Classical.choose ℝ (fun s => 1 < s ∧ s < r2ₛ ∧ s^3 = s^2 + 1)
+    M4ScalarMaximum.exists_plastic_root
 noncomputable def E : ℝ := ∫ t in 0..1, texEnvelope (Real.log R0) t
 
 noncomputable def baseline {I : Type*} [Fintype I] (p : I → ℝ) : ℝ :=

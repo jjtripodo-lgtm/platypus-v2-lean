@@ -11,9 +11,10 @@ open PlaneProductAttainment PlaneEntropyChain HeterogeneousPlatypus
 open scoped ComplexOrder
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-def leading : ∀ i : Option ι, Site i
-  | none => 0
-  | some _ => false
+theorem leading_three_ne_zero : NeZero (3 : ℕ) := ⟨Nat.succ_ne_zero 2⟩
+
+def leading (i : Option ι) : Site i :=
+  Option.rec (motive := fun i => Site i) (@OfNat.ofNat (Fin 3) 0 (@Fin.instOfNat 3 leading_three_ne_zero 0)) (fun _ => false) i
 
 noncomputable def idleFrom (m : Option ι → ℝ) (i : Option ι) := 1-m i
 
